@@ -120,6 +120,7 @@
     "repairReturned": "{{code}} back from repair"
   },
   "inventory": {
+    "statusHint": "Only assets set to In use become configuration items in the CMDB.",
     "title": "Inventory ({{shown}}/{{total}})",
     "filterPlaceholder": "Filter by code, serial or label",
     "allStatuses": "All statuses",
@@ -288,7 +289,7 @@
   },
   "cmdb": {
     "title": "Configuration items",
-    "intro": "Technical referential fed one-way by the asset lifecycle (ITAM to CMDB). Relationships live only here.",
+    "intro": "Technical referential fed one-way by the asset lifecycle (ITAM to CMDB). Relationships live only here. An asset becomes a configuration item once it is In use.",
     "total": "Total CI",
     "active": "Active",
     "archived": "Archived",

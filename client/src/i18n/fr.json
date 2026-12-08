@@ -120,6 +120,7 @@
     "repairReturned": "{{code}} revenu de réparation"
   },
   "inventory": {
+    "statusHint": "Seuls les actifs En service deviennent des éléments de configuration dans la CMDB.",
     "title": "Inventaire ({{shown}}/{{total}})",
     "filterPlaceholder": "Filtrer par code, n° de série ou libellé",
     "allStatuses": "Tous les statuts",
@@ -288,7 +289,7 @@
   },
   "cmdb": {
     "title": "Éléments de configuration",
-    "intro": "Référentiel technique alimenté à sens unique par le cycle de vie des actifs (ITAM vers CMDB). Les relations vivent uniquement ici.",
+    "intro": "Référentiel technique alimenté à sens unique par le cycle de vie des actifs (ITAM vers CMDB). Les relations vivent uniquement ici. Un actif devient un élément de configuration dès qu'il est En service.",
     "total": "Total CI",
     "active": "Actifs",
     "archived": "Archivés",

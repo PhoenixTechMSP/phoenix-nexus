@@ -254,6 +254,7 @@ const seedCat = db.prepare('INSERT OR IGNORE INTO categories (code, name, kind, 
   ['PHONE', 'Mobile phone', 'IT', 0],
   ['RADIO', 'Radio / Walkie-talkie', 'IT', 0],
   ['NETWORK', 'Network equipment', 'IT', 0],
+  ['SERVER', 'Server', 'IT', 0],
   ['PLC', 'PLC / Automation', 'OT', 0],
   ['SENSOR', 'Sensor / Scanner (OT)', 'OT', 0],
   ['CCTV', 'CCTV / Access control', 'OT', 0],
@@ -264,7 +265,12 @@ const seedCat = db.prepare('INSERT OR IGNORE INTO categories (code, name, kind, 
   ['CLOTH', 'Cloths / Wipes', 'BUSINESS', 1],
   ['PPE', 'PPE (gloves, masks, ...)', 'BUSINESS', 1],
   ['SUPPLY', 'Cleaning supplies', 'BUSINESS', 1],
-].forEach(a => seedCat.run(...a));
+].forEach(a => {
+  const r = seedCat.run(...a);
+  // Serveur : equipement d'infrastructure (comme le reseau), pas nominatif. Applique seulement a l'insertion,
+  // pour ne pas ecraser un choix fait ensuite par l'utilisateur.
+  if (r.changes && a[0] === 'SERVER') db.prepare("UPDATE categories SET equipment_class = 'Infrastructure' WHERE code = 'SERVER'").run();
+});
 
 if (needsEquipmentClassBackfill) {
   // Executé ICI, apres le seed des categories par defaut - categories OT

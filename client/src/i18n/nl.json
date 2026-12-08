@@ -120,6 +120,7 @@
     "repairReturned": "{{code}} terug van herstelling"
   },
   "inventory": {
+    "statusHint": "Alleen assets met status In gebruik worden configuratie-items in de CMDB.",
     "title": "Inventaris ({{shown}}/{{total}})",
     "filterPlaceholder": "Filter op code, serienummer of label",
     "allStatuses": "Alle statussen",
@@ -288,7 +289,7 @@
   },
   "cmdb": {
     "title": "Configuratie-items",
-    "intro": "Technisch referentiesysteem, eenrichtingsvoeding vanuit de levenscyclus van assets (ITAM naar CMDB). Relaties bestaan alleen hier.",
+    "intro": "Technisch referentiesysteem, eenrichtingsvoeding vanuit de levenscyclus van assets (ITAM naar CMDB). Relaties bestaan alleen hier. Een asset wordt een configuratie-item zodra het In gebruik is.",
     "total": "Totaal CI",
     "active": "Actief",
     "archived": "Gearchiveerd",

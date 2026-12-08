@@ -163,10 +163,11 @@ export default function Inventory() {
             <input placeholder={t('inventory.location')} value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} />
             <input placeholder={t('common.notes')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} style={{ gridColumn: 'span 2' }} />
             <button type="submit">{t('common.add')}</button>
+            <p style={{ gridColumn: '1 / -1', margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>{t('inventory.statusHint')}</p>
           </form>
         )}
 
-        <table>
+        <div className="table-scroll"><table>
           <thead>
             <tr>
               <th>{t('inventory.code')}</th><th>{t('inventory.serial')}</th><th>{t('inventory.category')}</th>
@@ -211,7 +212,7 @@ export default function Inventory() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {editing && canEdit && (
