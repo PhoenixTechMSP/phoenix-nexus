@@ -110,7 +110,7 @@ export default function Forecast() {
       <div className="card">
         <h3>{t('forecast.capacityTitle')}</h3>
         <p><small>{t('forecast.capacityHelp')}</small></p>
-        <table>
+        <div className="table-scroll"><table>
           <thead>
             <tr>
               <th>{t('common.department')}</th>
@@ -137,7 +137,7 @@ export default function Forecast() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {gaps.length > 0 && (

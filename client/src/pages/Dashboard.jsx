@@ -114,27 +114,27 @@ export default function Dashboard() {
 
       <div className="card">
         <h3>{t('dashboard.byCategory')}</h3>
-        <table>
+        <div className="table-scroll"><table>
           <thead><tr><th>{t('inventory.category')}</th><th>{t('inventory.kindShort')}</th><th>{t('dashboard.total')}</th></tr></thead>
           <tbody>
             {stats.byCategory.map((c, i) => (
               <tr key={i}><td>{c.category}</td><td>{t(`kind.${c.kind}`, c.kind)}</td><td>{c.n}</td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {stats.lowStock.length > 0 && (
         <div className="card alert-warn">
           <h3>{t('dashboard.lowStock')}</h3>
-          <table>
+          <div className="table-scroll"><table>
             <thead><tr><th>{t('inventory.code')}</th><th>{t('inventory.category')}</th><th>{t('common.department')}</th><th>{t('inventory.stock')}</th></tr></thead>
             <tbody>
               {stats.lowStock.map((s, i) => (
                 <tr key={i}><td>{s.asset_code}</td><td>{s.category_name}</td><td>{s.department_name || '-'}</td><td>{s.quantity} / min {s.min_quantity}</td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </div>

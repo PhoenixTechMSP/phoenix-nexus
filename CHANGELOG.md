@@ -3,9 +3,13 @@
 ## 2.0.0-alpha.1 - Phoenix Nexus (ITAM + CMDB + SAM)
 
 ### Fixed
+- **Phones**: tables scroll inside their own frame instead of widening the whole page, the header menu wraps, and the Agents add-form no longer forces a 1,100 px layout. Measured at 390 px: `/sam` 586 to 390 px, `/agents` 1,101 to 390 px, `/inventory` and `/cmdb` no longer scroll sideways.
+- **CMDB rule is now explained on screen**: an asset becomes a configuration item once it is In use (CMDB page intro and a hint under the new-asset form, EN/FR/NL).
+- **Page description** (`<meta name="description">`) now matches the product (self-hosted ITAM, CMDB and SAM) instead of the old PTX fleet text.
 - **Clean shutdown**: the server now handles SIGTERM and SIGINT (stops accepting connections, finishes in-flight requests, checkpoints and closes SQLite). Before, inside a container it ignored the stop signal and was killed after 10 s, which slowed every restart, deployment and rollback.
 
 ### Added
+- **Server** category (Infrastructure class, like network equipment) and a richer demo inventory: 8 laptops and 3 servers on top of the existing demo assets (32 demo assets, 16 configuration items).
 - New brand: the colour phoenix mascot replaces the line logo in the header, the login page and the favicon. A loading screen (pulsing mascot) shows while the app starts and while the Dashboard and Forecast load. GitHub banners (light and dark) and the social preview image are in `docs/brand/`.
 - **Licence**: Community is released under AGPL-3.0-only (`LICENSE`), with a commercial licence available (`COMMERCIAL.md`).
   Community files: `CODE_OF_CONDUCT.md`, issue and pull request templates, private vulnerability reporting in `SECURITY.md`,

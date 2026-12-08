@@ -109,7 +109,7 @@ export default function CMDB() {
           </div>
           {shown.length === 0
             ? <div style={{ color: 'var(--text-muted)', padding: 12 }}>{t('cmdb.empty')}</div>
-            : <table>
+            : <div className="table-scroll"><table>
                 <thead>
                   <tr>
                     <th>{t('cmdb.colLabel')}</th><th>{t('cmdb.colType')}</th><th>{t('cmdb.colClass')}</th>
@@ -128,7 +128,7 @@ export default function CMDB() {
                     </tr>
                   ))}
                 </tbody>
-              </table>}
+              </table></div>}
         </div>
 
         <div className="card" data-testid="ci-detail">

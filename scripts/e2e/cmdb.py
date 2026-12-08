@@ -58,9 +58,9 @@ with sync_playwright() as p:
     page.wait_for_selector('[data-testid=ci-row]')
 
     rows = page.locator('[data-testid=ci-row]').count()
-    check('10 CI affichés (rattrapage des assets in_use)', rows == 10, f'rows={rows}')
-    check('KPI total = 10', page.locator('[data-testid=kpi-total]').inner_text() == '10')
-    check('KPI actifs = 10', page.locator('[data-testid=kpi-active]').inner_text() == '10')
+    check('16 CI affichés (rattrapage des assets in_use)', rows == 16, f'rows={rows}')
+    check('KPI total = 16', page.locator('[data-testid=kpi-total]').inner_text() == '16')
+    check('KPI actifs = 16', page.locator('[data-testid=kpi-active]').inner_text() == '16')
     check('KPI archivés = 0', page.locator('[data-testid=kpi-archived]').inner_text() == '0')
     check('badge Infrastructure présent (PLC/NETWORK/CCTV)', page.locator('.badge.infrastructure').count() >= 3,
           f"infra={page.locator('.badge.infrastructure').count()}")

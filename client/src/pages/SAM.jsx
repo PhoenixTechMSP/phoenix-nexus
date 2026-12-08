@@ -97,7 +97,7 @@ export default function SAM() {
           <h3 style={{ marginTop: 0 }}>{t('sam.position')}</h3>
           {position.length === 0
             ? <div style={{ color: 'var(--text-muted)', padding: 12 }}>{t('sam.empty')}</div>
-            : <table>
+            : <div className="table-scroll"><table>
                 <thead><tr>
                   <th>{t('sam.colProduct')}</th><th>{t('sam.colMetric')}</th><th>{t('sam.colEntitled')}</th>
                   <th>{t('sam.colConsumed')}</th><th>{t('sam.colGap')}</th><th>{t('sam.colUtil')}</th><th>{t('sam.colStatus')}</th>
@@ -113,7 +113,7 @@ export default function SAM() {
                     <td><span className={`badge ${p.status}`}>{t(`sam.st_${p.status}`)}</span></td>
                   </tr>
                 ))}</tbody>
-              </table>}
+              </table></div>}
         </div>
 
         <div className="card" data-testid="sam-detail">
@@ -155,12 +155,12 @@ export default function SAM() {
           <h3 style={{ marginTop: 0 }}>{t('sam.renewals')}</h3>
           {renewals.length === 0
             ? <div style={{ color: 'var(--text-muted)', fontSize: 14 }}>{t('sam.noRenewals')}</div>
-            : <table>
+            : <div className="table-scroll"><table>
                 <thead><tr><th>{t('sam.colProduct')}</th><th>{t('sam.colDate')}</th><th>{t('sam.colCost')}</th></tr></thead>
                 <tbody>{renewals.map(r => (
                   <tr key={r.id} data-testid="renewal-row"><td>{r.product_name}</td><td>{r.renewal_date}</td><td>{eur(r.annual_cost)}</td></tr>
                 ))}</tbody>
-              </table>}
+              </table></div>}
         </div>
 
         <div className="card">

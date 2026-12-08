@@ -76,7 +76,7 @@ test('AMORCAGE DEMO de bout en bout : demo-setup puis serveur de production, tou
   let log = ''; entry.stdout.on('data', d => log += d); entry.stderr.on('data', d => log += d);
   try {
     assert.ok(await waitHealthy(port, 30000), `entrypoint : le serveur n'ecoute pas\n${log}`);
-    assert.match(log, /\[demo\] pret : 8 agents, 25 assets/);
+    assert.match(log, /\[demo\] pret : 8 agents, 32 assets/);
     const B = `http://127.0.0.1:${port}`;
     const login = async (email, password) => (await fetch(`${B}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }));
     const m = await login('demo-manager@demo.local', 'DemoPass2026');
@@ -95,7 +95,7 @@ test('AMORCAGE DEMO de bout en bout : demo-setup puis serveur de production, tou
     assert.ok((await get('/api/cmdb/items')).length >= 10, 'CMDB peuplee');
     const sam = await get('/api/sam/summary');
     assert.equal(sam.annual_cost, 14730); assert.equal(sam.exposures, 2);
-    assert.ok((await get('/api/assets')).length >= 25);
+    assert.ok((await get('/api/assets')).length >= 32);
     const imp = await fetch(`${B}/api/import/assets`, { method: 'POST', headers: H });
     assert.equal(imp.status, 403, 'imports desactives en demo');
     assert.equal((await (await fetch(`${B}/api/demo`)).json()).enabled, true);

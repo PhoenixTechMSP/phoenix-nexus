@@ -28,7 +28,7 @@ export default function Agents() {
     <div>
       <div className="card">
         <h2>{t('agents.addTitle')}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr) auto', gap: 8 }}>
+        <div className="form-grid">
           <input placeholder={t('common.firstName')} value={form.first_name} onChange={e => setForm({ ...form, first_name: e.target.value })} />
           <input placeholder={t('common.lastName')} value={form.last_name} onChange={e => setForm({ ...form, last_name: e.target.value })} />
           <input placeholder={t('common.badge')} value={form.matricule} onChange={e => setForm({ ...form, matricule: e.target.value })} />
@@ -42,7 +42,7 @@ export default function Agents() {
       </div>
       <div className="card">
         <input placeholder={t('agents.searchPlaceholder')} value={q} onChange={e => setQ(e.target.value)} style={{ marginBottom: 12, width: 300 }} />
-        <table>
+        <div className="table-scroll"><table>
           <thead>
             <tr>
               <th>{t('common.badge')}</th><th>{t('common.lastName')}</th>
@@ -52,7 +52,7 @@ export default function Agents() {
           <tbody>{agents.map(a => (
             <tr key={a.id}><td>{a.matricule || '-'}</td><td>{a.last_name}</td><td>{a.first_name}</td><td>{a.department_name || '-'}</td></tr>
           ))}</tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   );

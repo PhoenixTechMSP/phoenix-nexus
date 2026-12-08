@@ -53,7 +53,7 @@ export default function Logs() {
         <button className="secondary" onClick={() => downloadBlob(`/events/export.xlsx?${params()}`, 'asset-logs.xlsx')}>{t('logs.exportLogs')}</button>
         <button className="secondary" onClick={() => downloadBlob('/events/fleet-export.xlsx', 'phoenix-nexus-inventory.xlsx')}>{t('logs.exportFleet')}</button>
       </div>
-      <table>
+      <div className="table-scroll"><table>
         <thead>
           <tr>
             <th>{t('common.date')}</th><th>{t('inventory.code')}</th><th>{t('inventory.category')}</th>
@@ -76,7 +76,7 @@ export default function Logs() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

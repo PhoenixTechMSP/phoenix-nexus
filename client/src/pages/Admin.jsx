@@ -65,7 +65,7 @@ function Categories() {
       {error && <div className="card alert-error">{error}</div>}
       <div className="card">
         <h2>{t('admin.categoriesTitle')} ({cats.length})</h2>
-        <table>
+        <div className="table-scroll"><table>
           <thead><tr>
             <th>{t('admin.categoryCode')}</th><th>{t('common.name')}</th><th>{t('inventory.kindShort')}</th>
             <th>{t('admin.consumable')}</th><th>{t('admin.assets')}</th><th>{t('common.actions')}</th>
@@ -88,7 +88,7 @@ function Categories() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );
@@ -131,7 +131,7 @@ function Departments() {
       {error && <div className="card alert-error">{error}</div>}
       <div className="card">
         <h2>{t('admin.departmentsTitle')} ({depts.length})</h2>
-        <table>
+        <div className="table-scroll"><table>
           <thead><tr><th>{t('admin.departmentCode')}</th><th>{t('common.name')}</th><th>{t('common.actions')}</th></tr></thead>
           <tbody>
             {depts.map(d => (
@@ -144,7 +144,7 @@ function Departments() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );
@@ -216,7 +216,7 @@ function Users() {
 
       <div className="card">
         <h2>{t('admin.usersTitle')} ({users.length})</h2>
-        <table>
+        <div className="table-scroll"><table>
           <thead><tr>
             <th>{t('common.email')}</th><th>{t('common.name')}</th><th>{t('common.role')}</th>
             <th>{t('common.department')}</th><th>{t('common.status')}</th><th>SSO</th><th>{t('common.actions')}</th>
@@ -255,7 +255,7 @@ function Users() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </>
   );
